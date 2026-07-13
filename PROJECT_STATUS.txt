@@ -1,0 +1,204 @@
+TextVoice Reader Project Status
+
+Date:
+July 12, 2026
+
+====================================
+CURRENT PROJECT STATE
+====================================
+
+Project:
+TextVoice Reader
+
+Platform:
+- Windows 11 development machine
+- iPhone Safari PWA installation
+- Local testing through Python HTTP server
+
+Development server:
+python -m http.server 8000
+
+
+====================================
+WORKING FEATURES
+====================================
+
+PWA:
+✅ index.html loads
+✅ manifest.json loads
+✅ service-worker.js loads
+✅ App installed to iPhone Home Screen
+✅ App icon works
+
+Interface:
+✅ Text input area
+✅ Voice selection menu
+✅ Speed control
+✅ Pitch control
+✅ File import
+✅ Play/Pause/Stop controls
+
+Voice Engine System:
+✅ Voice Engine selector added
+
+Available engines:
+
+📱 Device Voices
+- Working
+- Uses iPhone/Safari speechSynthesis
+- Apple voices appear correctly
+
+🤖 Local AI Voices
+- Added
+- Model detection test working
+
+☁️ Cloud Voices
+- Placeholder only
+
+
+====================================
+CURRENT FOLDER STRUCTURE
+====================================
+
+reader chat gpt
+
+├── index.html
+├── script.js
+├── styles.css
+├── manifest.json
+├── service-worker.js
+│
+├── icons
+│   ├── icon-192.png
+│   └── icon-512.png
+│
+└── voices
+    │
+    └── models
+        │
+        ├── en_GB-northern_english_male-medium.onnx
+        └── en_GB-northern_english_male-medium.onnx.json
+
+
+====================================
+AI VOICE MODEL
+====================================
+
+Current local model:
+
+File:
+en_GB-northern_english_male-medium.onnx
+
+Matching config:
+en_GB-northern_english_male-medium.onnx.json
+
+Type:
+Piper TTS VITS ONNX voice model
+
+Model size:
+Approximately 62 MB
+
+Confirmed:
+✅ Model detected by app
+✅ Appears under Local AI Voices dropdown
+
+
+====================================
+IMPORTANT CODE CHANGES COMPLETED
+====================================
+
+Voice engine architecture added.
+
+Current engines:
+
+Device:
+- loadDeviceVoices()
+- populateDeviceVoices()
+
+Local:
+- loadLocalVoices()
+- Detects Piper model entry
+
+Cloud:
+- Placeholder
+
+
+Fixed issues:
+✅ script.js loading problem fixed
+✅ Missing icon fixed
+✅ JavaScript function nesting fixed
+✅ Duplicate voice sorting code removed
+✅ Device voice loading restored
+
+
+====================================
+CURRENT TEST RESULT
+====================================
+
+Device Voices:
+WORKING ✅
+
+Local AI Voices:
+MODEL DETECTION WORKING ✅
+
+Local AI Speech Generation:
+NOT IMPLEMENTED YET
+
+
+====================================
+NEXT MAJOR DEVELOPMENT STAGE
+====================================
+
+Stage:
+Piper Local AI Voice Engine
+
+Goal:
+
+Text
+ ↓
+Piper JavaScript runtime
+ ↓
+eSpeak phoneme processing
+ ↓
+ONNX model inference
+ ↓
+Generated WAV audio
+ ↓
+iPhone playback
+
+
+Planned additions:
+
+1. Add Piper runtime files
+2. Add ONNX execution layer
+3. Connect text input to AI voice generation
+4. Add generated audio playback
+5. Add voice loading/error handling
+6. Add downloadable voice packs later
+
+
+====================================
+DESIGN DECISION
+====================================
+
+Chosen approach:
+
+OPTION 1:
+Bundle local AI engine with app
+
+Reason:
+- Offline operation
+- No API costs
+- Better for personal audiobook reader
+- Works with downloaded voice packs
+
+
+====================================
+BACKUP RECOMMENDATION
+====================================
+
+Create backup now:
+
+TextVoiceReader_backup_before_Piper_engine
+
+Do not modify the working copy until backup is complete.

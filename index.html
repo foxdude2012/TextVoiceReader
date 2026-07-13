@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta
+name="theme-color"
+content="#1c1c1e">
+
+<meta
+name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta
+name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+
+<meta
+name="apple-mobile-web-app-title"
+content="TextVoice Reader">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+<link
+rel="apple-touch-icon"
+href="icons/icon-192.png">
+
+<title>TextVoice Reader</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>📖 TextVoice Reader</h1>
+
+</header>
+
+<main>
+
+<section class="controls">
+
+<label>
+
+Voice
+
+<label>
+Voice Engine
+
+<select id="engineSelect">
+
+<option value="device">
+📱 Device Voices
+</option>
+
+<option value="local">
+🤖 Local AI Voices
+</option>
+
+<option value="cloud">
+☁️ Cloud Voices
+</option>
+
+</select>
+
+</label>
+
+
+<label>
+
+Voice
+
+<select id="voiceSelect"></select>
+
+</label>
+
+<button id="refreshVoices">
+🔄 Refresh Voices
+</button>
+
+<button id="testVoice">
+🔊 Test Voice
+</button>
+
+<label>
+
+Reading Speed
+
+<div class="sliderRow">
+
+<input
+type="range"
+id="speed"
+min="0.5"
+max="2"
+step="0.1"
+value="1">
+
+<span id="speedValue">
+
+1.0x
+
+</span>
+
+</div>
+
+</label>
+
+<label>
+
+Pitch
+
+<div class="sliderRow">
+
+<input
+type="range"
+id="pitch"
+min="0.5"
+max="2"
+step="0.1"
+value="1">
+
+<span id="pitchValue">
+
+1.0
+
+</span>
+
+</div>
+
+</label>
+
+</section>
+
+<section>
+
+<textarea
+id="text"
+placeholder="Paste text here or import a text file..."></textarea>
+
+</section>
+
+<section class="status">
+
+<div id="timer">
+
+00:00 / --:--
+
+</div>
+
+</section>
+
+<section class="bottomBar">
+
+<button id="importBtn">
+
+📁 Import
+
+</button>
+
+<button id="playBtn">
+
+▶ Play
+
+</button>
+
+<button id="pauseBtn">
+
+⏸ Pause
+
+</button>
+
+<button id="stopBtn">
+
+⏹ Stop
+
+</button>
+
+</section>
+
+<input
+type="file"
+id="fileInput"
+accept=".txt,.md,.text"
+hidden>
+
+</main>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
